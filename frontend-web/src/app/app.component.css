@@ -1,0 +1,14 @@
+.layout { display: flex; min-height: 100vh; }
+aside { width: 220px; background: var(--lateral); color: #fff; padding: 24px 16px; }
+.marca { font-size: 1.3rem; font-weight: 800; margin-bottom: 28px; }
+nav { display: flex; flex-direction: column; gap: 6px; }
+nav a { color: #cfd8e3; text-decoration: none; padding: 10px 12px; border-radius: 8px; }
+nav a:hover { background: rgba(255,255,255,.08); }
+nav a.ativo { background: var(--destaque); color: #fff; font-weight: 700; }
+main { flex: 1; padding: 32px; }
+@media (max-width: 700px) {
+  .layout { flex-direction: column; }
+  aside { width: auto; }
+  nav { flex-direction: row; }
+  main { padding: 16px; }
+}

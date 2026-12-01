@@ -1,0 +1,33 @@
+<section class="cartao">
+  <h2>Abrir novo chamado</h2>
+  <p class="dica">Todos os campos são obrigatórios. O chamado começa com status <b>ABERTO</b>.</p>
+
+  <form #form="ngForm" (ngSubmit)="salvar(form)" novalidate>
+    <label>
+      Título
+      <input name="titulo" [(ngModel)]="chamado.titulo" #titulo="ngModel" required
+             placeholder="Ex.: Impressora não imprime" />
+    </label>
+    @if (titulo.invalid && titulo.touched) { <small>Informe o título.</small> }
+
+    <label>
+      Solicitante
+      <input name="solicitante" [(ngModel)]="chamado.solicitante" #solicitante="ngModel" required
+             placeholder="Quem pediu o suporte" />
+    </label>
+    @if (solicitante.invalid && solicitante.touched) { <small>Informe o solicitante.</small> }
+
+    <label>
+      Descrição
+      <textarea name="descricao" rows="5" [(ngModel)]="chamado.descricao" #descricao="ngModel" required
+                placeholder="Descreva o problema"></textarea>
+    </label>
+    @if (descricao.invalid && descricao.touched) { <small>Informe a descrição.</small> }
+
+    @if (erro) { <p class="erro">{{ erro }}</p> }
+
+    <button type="submit" [disabled]="enviando">
+      {{ enviando ? 'Enviando...' : 'Registrar chamado' }}
+    </button>
+  </form>
+</section>
