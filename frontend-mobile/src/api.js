@@ -16,3 +16,14 @@ export async function buscarChamado(id) {
   if (!resposta.ok) throw new Error('Erro ' + resposta.status);
   return resposta.json();
 }
+
+// Envia o chamado inteiro com o novo status (PUT /api/chamados/{id})
+export async function alterarStatus(chamado, novoStatus) {
+  const resposta = await fetch(`${API_URL}/${chamado.id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...chamado, status: novoStatus }),
+  });
+  if (!resposta.ok) throw new Error('Erro ' + resposta.status);
+  return resposta.json();
+}
