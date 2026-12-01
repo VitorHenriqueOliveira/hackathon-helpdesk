@@ -1,0 +1,35 @@
+<div class="topo">
+  <div>
+    <h2>Chamados</h2>
+    <p>{{ chamados.length }} chamado(s) registrado(s)</p>
+  </div>
+  <button class="secundario" (click)="carregar()">↻ Atualizar</button>
+</div>
+
+@if (erro) { <p class="erro">{{ erro }}</p> }
+
+@if (carregando) {
+  <p class="vazio">Carregando...</p>
+} @else if (chamados.length === 0 && !erro) {
+  <p class="vazio">Nenhum chamado ainda. <a routerLink="/chamados/novo">Abrir o primeiro</a></p>
+} @else {
+  <table>
+    <thead>
+      <tr><th>#</th><th>Título</th><th>Solicitante</th><th>Status</th><th></th></tr>
+    </thead>
+    <tbody>
+      @for (c of chamados; track c.id) {
+        <tr>
+          <td class="id">{{ c.id }}</td>
+          <td>
+            <strong>{{ c.titulo }}</strong>
+            <span class="descricao">{{ c.descricao }}</span>
+          </td>
+          <td>{{ c.solicitante }}</td>
+          <td><span class="status" [class]="'status ' + c.status">{{ rotulos[c.status ?? ''] }}</span></td>
+          <td><button class="excluir" (click)="excluir(c)">Excluir</button></td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
