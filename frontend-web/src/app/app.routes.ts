@@ -1,7 +1,9 @@
 import { Routes } from '@angular/router';
+import { ListaChamadosComponent } from './pages/lista-chamados/lista-chamados.component';
 import { NovoChamadoComponent } from './pages/novo-chamado/novo-chamado.component';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'chamados/novo', pathMatch: 'full' },
+  { path: '', redirectTo: 'chamados', pathMatch: 'full' },
+  { path: 'chamados', component: ListaChamadosComponent },
   { path: 'chamados/novo', component: NovoChamadoComponent }
 ];

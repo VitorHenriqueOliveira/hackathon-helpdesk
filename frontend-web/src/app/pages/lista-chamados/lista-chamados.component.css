@@ -1,0 +1,26 @@
+.topo { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 16px; gap: 12px; }
+h2 { margin: 0; }
+.topo p { margin: 4px 0 0; color: var(--texto-suave); }
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden;
+        box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+th { text-align: left; font-size: .8rem; text-transform: uppercase; color: var(--texto-suave);
+     background: #eef1f5; padding: 10px 12px; }
+td { padding: 12px; border-top: 1px solid #eef1f5; vertical-align: top; }
+.id { color: var(--texto-suave); font-weight: 700; }
+.descricao { display: block; color: var(--texto-suave); font-size: .9rem; margin-top: 2px; }
+.status { padding: 4px 10px; border-radius: 999px; font-size: .8rem; font-weight: 700; white-space: nowrap; }
+.ABERTO { background: #fff4d6; color: #8a6100; }
+.EM_ATENDIMENTO { background: #dbeafe; color: #1e4fa3; }
+.RESOLVIDO { background: #d7f5ec; color: #0b6b5c; }
+button { font: inherit; border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; font-weight: 600; }
+.secundario { background: #fff; border: 1px solid var(--borda); }
+.excluir { background: transparent; color: var(--perigo); }
+.excluir:hover { background: #fdecea; }
+.vazio { color: var(--texto-suave); }
+.erro { background: #fdecea; color: var(--perigo); padding: 10px; border-radius: 8px; }
+@media (max-width: 700px) {
+  table, tbody, tr, td { display: block; }
+  thead { display: none; }
+  tr { border-top: 1px solid #eef1f5; }
+  td { border: 0; padding: 6px 12px; }
+}
